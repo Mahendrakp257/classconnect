@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClassConnect — Our Class, Our Corner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<header class="topbar">
+  <a class="wordmark" href="#" id="homeLink"><span class="wordmark-c">C<span>.</span></span><span>CLASSCONNECT</span></a>
+  <div class="topbar-right"><button id="lowDataToggle" class="quiet-btn" type="button" aria-pressed="false">Low-data mode: Off</button><span class="privacy-pill"><i></i> CLASS SPACE</span><button id="adminAccess" class="quiet-btn" type="button">Admin access</button><button id="changeUsn" class="quiet-btn hidden">Change USN</button></div>
+</header>
+
+<main>
+<section id="loginScreen" class="screen login-screen">
+  <div class="login-copy"><div class="eyebrow">A SMALL CORNER OF THE INTERNET</div><h1>Our class.<br><em>Our corner.</em></h1><p>A place to ask, share, and figure things out together.</p></div>
+  <form id="loginForm" class="login-card">
+    <label for="usnInput">ENTER YOUR USN</label>
+    <div class="usn-row"><input id="usnInput" placeholder="1AY25IS114" autocomplete="off" maxlength="10" required><button aria-label="Enter ClassConnect" type="submit">↗</button></div>
+    <small>For our class community. Your USN is not shown publicly.</small>
+    <div id="loginError" class="error-text"></div>
+  </form>
+  <div class="login-mark">C<span>.</span></div>
+</section>
+
+
+<section id="introScreen" class="screen intro-screen hidden" aria-label="ClassConnect introduction">
+  <div class="intro-center">
+    <div id="introBigC" class="intro-big-c">C<span>.</span></div>
+    <div id="introSectionLabel" class="intro-section-label">C SECTION</div>
+    <div id="introOrbit" class="intro-orbit" aria-hidden="true">
+      <span>☕ JAVA</span><span>◈ DIGITAL DESIGN</span><span>{ C } DATA STRUCTURES</span>
+      <span>▤ OPERATING SYSTEM</span><span>∑ STATISTICS</span><span>🐧 PROJECT MANAGEMENT</span>
+      <span>✳ SOFT SKILLS</span><span>▧ DS LAB</span>
+    </div>
+    <p class="intro-caption">A little corner of the internet for our class.</p>
+  </div>
+</section>
+
+<section id="dashboardScreen" class="screen dashboard hidden">
+  <div class="dashboard-heading"><div><div class="eyebrow">WELCOME TO YOUR CLASS SPACE</div><h1>Good to have you <em>here.</em></h1><p>Find a doubt. Share a solution. Help someone out.</p></div></div>
+  <div class="notice-ticker" aria-label="Live class activity"><span class="ticker-label">CLASS PULSE</span><div class="ticker-window"><div id="tickerTrack" class="ticker-track"><span>Class activity will appear here as classmates share doubts and solutions.</span></div></div><button id="tickerPause" class="ticker-pause" type="button" aria-label="Pause moving notifications">Ⅱ</button></div>
+  <div class="dashboard-grid">
+    <section class="panel doubts-panel">
+      <div class="panel-heading"><div><div class="eyebrow">THE CLASSROOM WALL</div><h2>Recent doubts <span class="count-badge" id="doubtCount">0</span></h2></div><button id="askDoubtBtn" class="outline-btn">＋ Ask a doubt</button></div>
+      <form id="doubtForm" class="inline-form hidden">
+        <label for="doubtSubject">Subject</label><select id="doubtSubject"></select>
+        <label for="doubtText">What are you stuck on?</label><textarea id="doubtText" rows="3" maxlength="700" placeholder="Write your question. Keep it clear so classmates can help..." required></textarea>
+        <div class="form-actions"><span>Posted anonymously</span><button class="solid-btn">Post doubt ↗</button></div>
+      </form>
+      <div id="doubtFeed" class="doubt-feed"></div>
+    </section>
+    <section class="panel activity-panel">
+      <div class="panel-heading"><div><div class="eyebrow">FRESH FROM THE CLASS</div><h2>Assignment activity</h2></div></div>
+      <div id="assignmentActivity" class="activity-list"></div>
+      <div class="activity-foot">Solutions appear as soon as they are shared.</div>
+    </section>
+  </div>
+  <div class="subject-section-heading"><div><div class="eyebrow">YOUR SEMESTER, IN ONE PLACE</div><h2>Pick a subject<span>.</span></h2></div><span class="muted-note">Eight subjects · one shared space</span></div>
+  <div id="subjectGrid" class="subject-grid"></div>
+</section>
+
+<section id="subjectScreen" class="screen subject-screen hidden">
+  <button id="backDashboard" class="back-btn">← All subjects</button>
+  <div class="subject-hero"><div class="subject-symbol" id="subjectSymbol">☕</div><div><div class="eyebrow" id="subjectCode">SUBJECT SPACE</div><h1 id="subjectTitle">Java</h1><p id="subjectDescription">Notes, questions and resources shared by our class.</p></div></div>
+  <div id="categoryGrid" class="category-grid"></div>
+  <section id="subjectContent" class="panel content-panel hidden">
+    <div class="content-top"><div><div class="eyebrow" id="contentEyebrow">SUBJECT</div><h2 id="contentTitle">Doubts session</h2><p id="contentDescription"></p></div><button id="backCategories" class="outline-btn">← Sections</button></div>
+    <div id="categoryBody"></div>
+  </section>
+</section>
+</main>
+<footer><span>CLASSCONNECT <b>C.</b></span><span>Made for learning together, quietly.</span></footer>
+<script src="script.js"></script>
+</body>
+</html>
