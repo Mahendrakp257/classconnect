@@ -162,3 +162,8 @@ body.low-data img,body.low-data video{max-width:100%;height:auto}
 .module-hint{margin:0 0 18px;color:var(--muted);font-size:11px;line-height:1.6}
 .module-hint b{color:var(--green)}
 @media(max-width:480px){.module-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.module-tab{padding:10px 5px;font-size:11px}}
+@media (max-width: 700px) {
+    #changeUsn {
+        display: none !important;
+    }
+}
