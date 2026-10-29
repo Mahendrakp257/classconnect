@@ -162,8 +162,45 @@ body.low-data img,body.low-data video{max-width:100%;height:auto}
 .module-hint{margin:0 0 18px;color:var(--muted);font-size:11px;line-height:1.6}
 .module-hint b{color:var(--green)}
 @media(max-width:480px){.module-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:8px}.module-tab{padding:10px 5px;font-size:11px}}
-@media (max-width: 700px) {
-    #changeUsn {
-        display: none !important;
-    }
+
+
+/* V22: compact mobile header controls; keep Low-data and Admin access side-by-side */
+@media (max-width: 520px) {
+  .topbar {
+    height: auto;
+    min-height: 65px;
+    padding: 10px 5vw;
+    flex-wrap: wrap;
+    row-gap: 8px;
+    align-items: center;
+  }
+  .wordmark { flex: 1 1 auto; min-width: 0; gap: 8px; font-size: 10px; }
+  .wordmark-c { font-size: 25px; }
+  .topbar-right {
+    display: flex;
+    flex: 1 0 100%;
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap !important;
+    gap: 8px;
+  }
+  .topbar-right #lowDataToggle,
+  .topbar-right #adminAccess {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 50%;
+    white-space: nowrap;
+    padding: 8px 9px;
+    font-size: 10px;
+    line-height: 1.2;
+  }
+  .topbar-right #changeUsn { display: none !important; }
+  .topbar-right .privacy-pill { display: none !important; }
+}
+@media (max-width: 360px) {
+  .topbar-right { gap: 5px; }
+  .topbar-right #lowDataToggle,
+  .topbar-right #adminAccess { padding: 7px 6px; font-size: 9px; }
 }
