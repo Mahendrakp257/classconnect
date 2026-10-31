@@ -77,7 +77,7 @@ const storage=multer.diskStorage({destination:(req,file,cb)=>cb(null,UPLOAD_DIR)
   const ext=path.extname(file.originalname).toLowerCase().replace(/[^.a-z0-9]/g,'').slice(0,10);
   cb(null,Date.now()+'-'+crypto.randomBytes(8).toString('hex')+ext);
 }});
-const upload=multer({storage,limits:{fileSize:10*1024*1024,files:1},fileFilter:(req,file,cb)=>{
+const upload=multer({storage,limits:{fileSize:150*1024*1024,files:1},fileFilter:(req,file,cb)=>{
   const ext=path.extname(file.originalname).toLowerCase();
   const allowed=new Set(['.pdf','.png','.jpg','.jpeg','.webp','.ppt','.pptx','.doc','.docx','.txt','.java','.c','.cpp','.zip']);
   if(!allowed.has(ext)) return cb(new Error('File type not allowed.')); cb(null,true);

@@ -9,7 +9,7 @@ A Node.js + Express web app for the class. This version includes the full front-
 - Anonymous doubt posting, subject-linked teaching-session UI, class pulse notifications, assignment activity, and shared state sync with the server.
 - Assignment questions separated from community solutions in the UI.
 - Module 1–Module 5 navigation in every subject section except Doubts Session, including Materials, PPTs, Assignments, Previous Year Papers, EPV, and resource suggestions. Files are tagged with the selected module and appear only under that module. Older resources without a module are treated as Module 1.
-- Resource/file uploads (PDF, images, office documents, text; max 10 MB per file).
+- Resource/file uploads (PDF, images, office documents, text; max 150 MB per file).
 - Whiteboard with pen colour/size, partial eraser, image insertion, clear board, PNG/PDF export, board-only recording, recording indicator, saved explanation records, and local recording library.
 - Low-data mode. No text-to-speech/read-aloud feature.
 - Explicit routes for `index.html`, `style.css`, and `script.js` so the site styles load without exposing the project root as a static directory.
@@ -50,7 +50,7 @@ Deploy only to a Node.js host with persistent storage for `data/` and `uploads/`
 - Materials, PPTs, previous-year papers, and EPV resources can be uploaded into the selected subject and opened from the resource list.
 - A new “Suggest a resource” section lets classmates upload a file and send it to a review queue.
 - Approving a suggestion publishes it into the selected resource category; removing it drops it from the queue.
-- Uploads are limited to 10 MB and the existing server-side extension allowlist applies.
+- Uploads are limited to 150 MB and the existing server-side extension allowlist applies.
 - Important: the review controls are prototype-only and are not protected by an admin identity. Do not use this as a public admin workflow until server-side roles/authorization, file validation and moderation are implemented.
 
 
