@@ -87,6 +87,10 @@ app.post('/api/upload', upload.single('file'), (req,res)=>{
   res.status(201).json({ok:true,fileName:req.file.originalname,size:req.file.size,url:'/uploads/'+encodeURIComponent(req.file.filename)});
 });
 // Serve only the public front-end files. Do not expose server.js, package files, or data/ via express.static(ROOT).
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\n');
+});
 app.get('/', (req,res)=>res.sendFile(path.join(ROOT,'index.html')));
 app.get('/index.html', (req,res)=>res.sendFile(path.join(ROOT,'index.html')));
 app.get('/style.css', (req,res)=>res.sendFile(path.join(ROOT,'style.css')));
