@@ -42,12 +42,22 @@ async function syncSharedState(){
 if(window.location.protocol !== "file:"){ syncSharedState(); setInterval(syncSharedState,7000); }
 
 
+function showUploadProgress(percent, status="Uploading file…"){
+  let box=document.getElementById("ccUploadProgress");
+  if(!box){box=document.createElement("div");box.id="ccUploadProgress";box.className="cc-upload-progress";box.setAttribute("role","status");box.setAttribute("aria-live","polite");box.innerHTML='<div class="cc-upload-progress-top"><b id="ccUploadStatus">Uploading file…</b><span id="ccUploadPercent">0%</span></div><div class="cc-upload-track"><div id="ccUploadFill" class="cc-upload-fill"></div></div>';document.body.appendChild(box)}
+  box.classList.remove("hidden");box.querySelector("#ccUploadStatus").textContent=status;box.querySelector("#ccUploadPercent").textContent=percent===null?"…":`${percent}%`;box.querySelector("#ccUploadFill").style.width=percent===null?"indeterminate":`${percent}%`;
+}
+function hideUploadProgress(){const box=document.getElementById("ccUploadProgress");if(box)box.remove()}
 async function uploadToBackend(file){
-  const form = new FormData(); form.append("file", file);
-  const response = await fetch(`${API_BASE}/api/upload`, { method: "POST", body: form });
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(data.error || "Upload failed");
-  return data;
+  const form=new FormData();form.append("file",file);
+  showUploadProgress(0,`Uploading ${file.name}`);
+  return new Promise((resolve,reject)=>{
+    const xhr=new XMLHttpRequest();xhr.open("POST",`${API_BASE}/api/upload`);const token=adminToken();if(token)xhr.setRequestHeader("Authorization",`Bearer ${token}`);
+    xhr.upload.onprogress=e=>{if(e.lengthComputable)showUploadProgress(Math.min(99,Math.round(e.loaded/e.total*100)),`Uploading ${file.name}`)};
+    xhr.upload.onload=()=>showUploadProgress(100,"Upload received · Processing…");
+    xhr.onload=()=>{let data={};try{data=JSON.parse(xhr.responseText||"{}")}catch{};hideUploadProgress();if(xhr.status<200||xhr.status>=300)reject(new Error(data.error||"Upload failed"));else resolve(data)};
+    xhr.onerror=()=>{hideUploadProgress();reject(new Error("Network error during upload"))};xhr.onabort=()=>{hideUploadProgress();reject(new Error("Upload cancelled"))};xhr.send(form);
+  });
 }
 function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
 function showScreen(id){["loginScreen","introScreen","dashboardScreen","subjectScreen"].forEach(s=>{if($(s))$(s).classList.toggle("hidden",s!==id)});window.scrollTo({top:0,behavior:"smooth"})}
