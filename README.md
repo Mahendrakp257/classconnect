@@ -85,3 +85,9 @@ Keep that terminal open while using the site. If you close it, set the variable 
 - While signed in as admin, uploaded resources are saved to the currently selected module.
 - Assignment questions/solutions and student resource suggestions also carry the selected module. Approving a suggestion keeps its module.
 - Doubts Session is intentionally unchanged and does not show module tabs.
+
+## Deletion controls (V22)
+- Admin can delete uploaded resource files (materials, papers, textbooks, lab files, etc.). The admin-only server endpoint removes the stored upload and its metadata.
+- Participants can delete doubts they posted from the same browser identity; admin can delete any doubt.
+- A person who records a whiteboard video can delete that recording from the current browser session.
+- Whiteboard recordings in this prototype are browser-local (not shared uploads). Shared video hosting/deletion requires a connected video storage workflow.

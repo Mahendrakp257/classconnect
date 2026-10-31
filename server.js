@@ -82,6 +82,23 @@ const upload=multer({storage,limits:{fileSize:10*1024*1024,files:1},fileFilter:(
   const allowed=new Set(['.pdf','.png','.jpg','.jpeg','.webp','.ppt','.pptx','.doc','.docx','.txt','.java','.c','.cpp','.zip']);
   if(!allowed.has(ext)) return cb(new Error('File type not allowed.')); cb(null,true);
 }});
+
+app.delete('/api/admin/resources/:id',requireAdmin,(req,res)=>{
+  const id=Number(req.params.id); let removed=0;
+  for(const key of ['cc_clean_resources','cc_clean_assignments','cc_clean_suggestions']){
+    const arr=Array.isArray(state[key])?state[key]:[]; const matches=arr.filter(x=>Number(x.id)===id);
+    for(const item of matches){ if(item.url && item.url.startsWith('/uploads/')){ const name=decodeURIComponent(item.url.split('/').pop()); const target=path.join(UPLOAD_DIR,path.basename(name)); try{fs.unlinkSync(target)}catch(e){if(e.code!=='ENOENT')throw e;} } }
+    const next=arr.filter(x=>Number(x.id)!==id); removed+=arr.length-next.length; state[key]=next;
+  }
+  if(!removed)return res.status(404).json({error:'Uploaded item not found.'}); persist(); res.json({ok:true,removed});
+});
+app.delete('/api/doubts/:id',(req,res)=>{
+  const id=Number(req.params.id), list=Array.isArray(state.cc_clean_doubts)?state.cc_clean_doubts:[];
+  const item=list.find(x=>Number(x.id)===id); if(!item)return res.status(404).json({error:'Doubt not found.'});
+  if(!isAdmin(req)){ const owner=String((req.body||{}).ownerId||''); if(!owner || owner!==String(item.ownerId||''))return res.status(403).json({error:'You can delete only your own doubt.'}); }
+  state.cc_clean_doubts=list.filter(x=>Number(x.id)!==id); persist(); res.json({ok:true});
+});
+
 app.post('/api/upload', upload.single('file'), (req,res)=>{
   if(!req.file) return res.status(400).json({error:'Choose a file'});
   res.status(201).json({ok:true,fileName:req.file.originalname,size:req.file.size,url:'/uploads/'+encodeURIComponent(req.file.filename)});
