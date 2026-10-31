@@ -49,6 +49,18 @@ app.post('/api/admin/suggestions/:id/reject',requireAdmin,(req,res)=>{
   if(!list.some(s=>Number(s.id)===id)) return res.status(404).json({error:'Suggestion not found.'});
   state.cc_clean_suggestions=list.filter(s=>Number(s.id)!==id); persist(); res.json({ok:true});
 });
+
+// Live doubt sessions: lightweight WebRTC signaling (single Render instance).
+const liveRooms = new Map();
+function roomFor(id){const key=String(id);if(!liveRooms.has(key))liveRooms.set(key,{host:null,participants:new Map(),signals:new Map(),status:'live',createdAt:Date.now()});return liveRooms.get(key)}
+app.post('/api/live/:doubtId/start',(req,res)=>{const id=String(req.params.doubtId),peer=String(req.body.peerId||'');if(!peer)return res.status(400).json({error:'Missing participant id'});const room=roomFor(id);room.host=peer;room.status='live';room.createdAt=Date.now();room.participants.set(peer,{joinedAt:Date.now(),host:true});res.json({ok:true,roomId:id,host:true})});
+app.post('/api/live/:doubtId/join',(req,res)=>{const id=String(req.params.doubtId),peer=String(req.body.peerId||'');if(!peer)return res.status(400).json({error:'Missing participant id'});const room=liveRooms.get(id);if(!room||room.status!=='live'||!room.host)return res.status(404).json({error:'This session is not live.'});room.participants.set(peer,{joinedAt:Date.now(),host:false});res.json({ok:true,roomId:id,hostId:room.host})});
+app.get('/api/live/:doubtId/peers',(req,res)=>{const room=liveRooms.get(String(req.params.doubtId));if(!room||room.status!=='live')return res.json({peers:[],status:'ended'});res.json({peers:[...room.participants.keys()].filter(x=>x!==String(req.query.peerId)),hostId:room.host,status:room.status})});
+app.post('/api/live/:doubtId/signal',(req,res)=>{const id=String(req.params.doubtId),from=String(req.body.from||''),to=String(req.body.to||''),type=String(req.body.type||''),payload=req.body.payload;if(!from||!to||!type)return res.status(400).json({error:'Invalid signaling message'});const room=liveRooms.get(id);if(!room||room.status!=='live')return res.status(404).json({error:'Session is not live'});if(!room.participants.has(from)||!room.participants.has(to))return res.status(403).json({error:'Participant is not in this session'});const q=room.signals.get(to)||[];q.push({from,type,payload,at:Date.now()});room.signals.set(to,q.slice(-100));res.json({ok:true})});
+app.get('/api/live/:doubtId/signals',(req,res)=>{const room=liveRooms.get(String(req.params.doubtId)),peer=String(req.query.peerId||'');if(!room||!peer)return res.json({signals:[]});const q=room.signals.get(peer)||[];room.signals.set(peer,[]);res.json({signals:q,status:room.status})});
+app.post('/api/live/:doubtId/end',(req,res)=>{const room=liveRooms.get(String(req.params.doubtId));if(room){room.status='ended';room.endedAt=Date.now();}res.json({ok:true})});
+app.post('/api/live/:doubtId/leave',(req,res)=>{const room=liveRooms.get(String(req.params.doubtId)),peer=String(req.body.peerId||'');if(room){room.participants.delete(peer);room.signals.delete(peer);if(room.host===peer){room.status='ended';room.endedAt=Date.now();}}res.json({ok:true})});
+
 app.get('/api/state', (req,res)=>res.json(state));
 const allowedKeys = new Set(['cc_clean_doubts','cc_clean_assignments','cc_clean_resources','cc_clean_session_notices','cc_saved_explanations','cc_active_teaching_session','cc_clean_suggestions']);
 app.put('/api/state/:key', (req,res)=>{

@@ -91,3 +91,12 @@ Keep that terminal open while using the site. If you close it, set the variable 
 - Participants can delete doubts they posted from the same browser identity; admin can delete any doubt.
 - A person who records a whiteboard video can delete that recording from the current browser session.
 - Whiteboard recordings in this prototype are browser-local (not shared uploads). Shared video hosting/deletion requires a connected video storage workflow.
+
+
+## V29 teaching-session workflow update
+- A doubt now has its own Start session / Join explanation action.
+- Live session notices in Class Pulse include a Join action that opens the matching doubt/session.
+- The separate “Join as listener” control was removed from the teaching panel.
+- Anonymous follow-up comments/questions are posted under the doubt.
+- Ending a session marks it ended; deleting the original doubt preserves its session metadata in Saved explanations.
+- The existing recorder is still a host-browser whiteboard recording. This build does **not** provide synchronized live audio/video or shared recording playback across participants; that requires WebRTC signaling/media infrastructure and persistent video storage. Voice-changing/effects are not implemented in this build.
