@@ -4,7 +4,7 @@ A Node.js + Express web app for the class. This version includes the full front-
 
 ## Included
 - USN-only entry validation for `1AY*******` through `1AY*****` (no Gmail, email/password, or Supabase authentication). This is not identity authentication.
-- Cinematic C-section introduction and compact dashboard.
+
 - Eight subject spaces and category navigation for doubts, materials/resources, PPTs, assignments, previous-year papers, EPV, and related class content.
 - Anonymous doubt posting, subject-linked teaching-session UI, class pulse notifications, assignment activity, and shared state sync with the server.
 - Assignment questions separated from community solutions in the UI.
